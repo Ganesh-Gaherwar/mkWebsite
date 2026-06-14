@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medha Kulkarni – Pune, Maharashtra</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron:#E8621A; --deep-saffron:#C44E0F; --gold:#D4A017;
+  --navy:#1A2A4A; --cream:#FAF6EF; --white:#FFFFFF;
+  --text-dark:#1C1C1C; --text-mid:#4A4A4A; --text-light:#888;
+  --border:#E5DDD0; --shadow:0 4px 24px rgba(26,42,74,0.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden;}
+
+/* ===== NITIN  NAVBAR ===== */
+header{background:#1A3A6B;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,0.25);}
+.header-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:64px;}
+
+/* Logo */
+.logo-area{display:flex;align-items:center;gap:14px;text-decoration:none;cursor:pointer;}
+.logo-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--saffron),var(--deep-saffron));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:17px;font-weight:900;font-family:'Playfair Display',serif;box-shadow:0 3px 10px rgba(232,98,26,0.40);flex-shrink:0;}
+.logo-text h1{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#FFFFFF;line-height:1.2;letter-spacing:0.04em;text-transform:uppercase;}
+.logo-text p{font-size:0.65rem;color:#FFD580;font-weight:600;letter-spacing:0.10em;text-transform:uppercase;}
+
+/* Main nav */
+nav{display:flex;align-items:stretch;height:64px;gap:0;}
+
+/* Top-level nav links */
+.nav-link{padding:0 18px;font-size:0.82rem;font-weight:600;color:rgba(255,255,255,0.88);cursor:pointer;border:none;background:none;letter-spacing:0.06em;text-transform:uppercase;display:flex;align-items:center;gap:5px;height:100%;border-bottom:3px solid transparent;transition:color 0.18s,border-color 0.18s;white-space:nowrap;position:relative;}
+.nav-link:hover{color:#FFD700;border-bottom-color:#FFD700;}
+.nav-link.active{color:#FFD700;border-bottom-color:#FFD700;}
+
+/* Dropdown wrapper */
+.nav-dropdown{position:relative;display:flex;align-items:stretch;}
+.nav-dropdown > .nav-link{padding-right:14px;}
+.nav-dropdown > .nav-link::after{content:'▾';font-size:0.7rem;margin-left:4px;opacity:0.8;}
+
+/* Dropdown menu */
+.dropdown-menu{position:absolute;top:100%;left:0;min-width:200px;background:#1A3A6B;border-top:3px solid #FFD700;box-shadow:0 8px 32px rgba(0,0,0,0.35);opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity 0.18s,transform 0.18s;z-index:200;}
+.nav-dropdown:hover .dropdown-menu{opacity:1;pointer-events:auto;transform:translateY(0);}
+.dropdown-item{display:block;width:100%;padding:11px 20px;font-size:0.8rem;font-weight:500;color:rgba(255,255,255,0.82);text-align:left;background:none;border:none;cursor:pointer;letter-spacing:0.04em;border-left:3px solid transparent;transition:all 0.15s;white-space:nowrap;}
+.dropdown-item:hover{background:rgba(255,215,0,0.10);color:#FFD700;border-left-color:#FFD700;}
+
+/* Right side: social icons + search */
+.nav-right{display:flex;align-items:center;gap:10px;}
+.social-icon{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.18);color:rgba(255,255,255,0.80);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all 0.18s;text-decoration:none;}
+.social-icon:hover{background:rgba(255,215,0,0.20);color:#FFD700;border-color:#FFD700;}
+.nav-search-btn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.10);border:1.5px solid rgba(255,255,255,0.25);color:white;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:all 0.18s;margin-left:4px;}
+.nav-search-btn:hover{background:rgba(255,215,0,0.20);border-color:#FFD700;color:#FFD700;}
+.admin-btn{padding:7px 14px;border-radius:5px;background:rgba(255,215,0,0.15);color:#FFD700;font-size:0.75rem;font-weight:700;cursor:pointer;border:1.5px solid rgba(255,215,0,0.35);transition:all 0.2s;letter-spacing:0.06em;text-transform:uppercase;margin-left:6px;}
+.admin-btn:hover{background:#FFD700;color:#1A3A6B;border-color:#FFD700;}
+
+/* ===== HERO SLIDESHOW ===== */
+.hero-slider{position:relative;width:100%;height:92vh;min-height:560px;max-height:780px;overflow:hidden;background:var(--navy);}
+
+/* Each slide */
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;z-index:1;}
+.hero-slide.active{opacity:1;z-index:2;}
+
+/* Background image with Ken Burns zoom */
+.slide-bg{position:absolute;inset:0;background-size:cover;background-position:center center;transform:scale(1.08);transition:transform 7s ease;}
+.hero-slide.active .slide-bg{transform:scale(1);}
+
+/* Gradient overlay - light, natural, left-heavy for text area only */
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,36,0.60) 0%,rgba(10,18,36,0.28) 50%,rgba(10,18,36,0.00) 100%);}
+
+/* Slide content */
+.slide-content{position:absolute;inset:0;display:flex;align-items:center;z-index:3;padding:0 6vw;}
+.slide-inner{max-width:620px;}
+.slide-eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;opacity:0;transform:translateY(20px);transition:all 0.7s 0.3s ease;}
+.hero-slide.active .slide-eyebrow{opacity:1;transform:translateY(0);}
+.eyebrow-line{width:28px;height:2px;background:var(--saffron);border-radius:2px;}
+.eyebrow-text{font-size:0.72rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#FFB085;}
+
+.slide-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;color:white;line-height:1.08;margin-bottom:16px;opacity:0;transform:translateY(28px);transition:all 0.8s 0.5s ease;}
+.hero-slide.active .slide-title{opacity:1;transform:translateY(0);}
+.slide-title span{color:var(--saffron);}
+
+.slide-desc{font-size:clamp(0.9rem,1.5vw,1.05rem);color:rgba(255,255,255,0.72);line-height:1.7;margin-bottom:32px;max-width:480px;opacity:0;transform:translateY(20px);transition:all 0.7s 0.75s ease;}
+.hero-slide.active .slide-desc{opacity:1;transform:translateY(0);}
+
+.slide-btns{display:flex;gap:14px;opacity:0;transform:translateY(20px);transition:all 0.7s 0.95s ease;}
+.hero-slide.active .slide-btns{opacity:1;transform:translateY(0);}
+
+.btn-primary{padding:13px 30px;border-radius:8px;background:var(--saffron);color:white;font-size:0.9rem;font-weight:700;cursor:pointer;border:none;transition:all 0.2s;letter-spacing:0.02em;}
+.btn-primary:hover{background:var(--deep-saffron);transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,98,26,0.4);}
+.btn-outline{padding:13px 30px;border-radius:8px;background:transparent;color:white;border:1.5px solid rgba(255,255,255,0.4);font-size:0.9rem;font-weight:500;cursor:pointer;transition:all 0.2s;}
+.btn-outline:hover{border-color:var(--saffron);color:var(--saffron);}
+
+/* Stats bar at bottom */
+.hero-stats-bar{position:absolute;bottom:0;left:0;right:0;z-index:10;background:rgba(10,18,36,0.82);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,0.08);padding:18px 6vw;}
+.hero-stats-inner{display:flex;align-items:center;gap:0;max-width:900px;}
+.hstat{flex:1;text-align:center;padding:0 20px;border-right:1px solid rgba(255,255,255,0.12);}
+.hstat:last-child{border-right:none;}
+.hstat-num{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;color:var(--gold);display:block;line-height:1;}
+.hstat-label{font-size:0.68rem;color:rgba(255,255,255,0.5);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;display:block;}
+
+/* Dot navigation */
+.slider-dots{position:absolute;bottom:90px;left:6vw;z-index:10;display:flex;gap:8px;align-items:center;}
+.slider-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.35);cursor:pointer;transition:all 0.3s;border:none;padding:0;}
+.slider-dot.active{width:28px;border-radius:4px;background:var(--saffron);}
+
+/* Prev / Next arrows */
+.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,0.1);border:1.5px solid rgba(255,255,255,0.2);color:white;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;backdrop-filter:blur(4px);}
+.slider-arrow:hover{background:var(--saffron);border-color:var(--saffron);}
+.slider-arrow.prev{left:20px;}
+.slider-arrow.next{right:20px;}
+
+/* Progress bar */
+.slider-progress{position:absolute;bottom:0;left:0;height:3px;background:var(--saffron);z-index:20;width:0%;transition:width linear;}
+
+@media(max-width:768px){
+  .hero-slider{height:75vh;min-height:480px;}
+  .slide-overlay{background:linear-gradient(180deg,rgba(10,18,36,0.30) 0%,rgba(10,18,36,0.75) 100%);}
+  .slide-content{align-items:flex-end;padding-bottom:110px;}
+  .hero-stats-bar{padding:14px 16px;}
+  .hstat-num{font-size:1.4rem;}
+  .slider-arrow{display:none;}
+}
+
+/* PAGES */
+.page{display:none;} .page.active{display:block;}
+
+/* SECTION */
+.section{max-width:1200px;margin:0 auto;padding:64px 24px;}
+.section-label{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+.section-line{height:2px;width:32px;background:var(--saffron);border-radius:2px;}
+.section-tag{font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--saffron);}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:var(--navy);margin-bottom:32px;line-height:1.25;}
+.section-title em{color:var(--saffron);font-style:normal;}
+
+/* NEWS CARDS */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
+.news-card{background:white;border-radius:12px;box-shadow:var(--shadow);overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;border:1px solid var(--border);}
+.news-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(26,42,74,0.14);}
+.card-img{min-height:200px;display:flex;align-items:center;justify-content:center;font-size:40px;position:relative;overflow:hidden;background:var(--cream);}
+.card-img img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:var(--cream);}
+.card-img .emoji-fallback{position:relative;z-index:1;font-size:48px;}
+.card-body{padding:20px;}
+.card-category{display:inline-block;font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--saffron);margin-bottom:8px;}
+.card-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.4;margin-bottom:10px;}
+.card-desc{font-size:0.85rem;color:var(--text-mid);line-height:1.6;margin-bottom:12px;}
+.card-date{font-size:0.75rem;color:var(--text-light);}
+
+/* ACHIEVEMENTS */
+.achievements-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;}
+.ach-card{background:white;border-radius:10px;padding:24px;border:1px solid var(--border);border-left:4px solid var(--saffron);box-shadow:var(--shadow);}
+.ach-icon{font-size:32px;margin-bottom:12px;}
+.ach-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.ach-desc{font-size:0.83rem;color:var(--text-mid);line-height:1.55;}
+
+/* INITIATIVES */
+.init-list{display:flex;flex-direction:column;gap:16px;}
+.init-item{background:white;border-radius:10px;padding:20px 24px;border:1px solid var(--border);display:flex;align-items:flex-start;gap:16px;box-shadow:var(--shadow);}
+.init-num{width:36px;height:36px;flex-shrink:0;background:linear-gradient(135deg,var(--saffron),var(--deep-saffron));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.8rem;font-weight:700;}
+.init-content h4{font-size:0.95rem;font-weight:600;color:var(--navy);margin-bottom:4px;}
+.init-content p{font-size:0.82rem;color:var(--text-mid);line-height:1.55;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.contact-info h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--navy);margin-bottom:20px;}
+.contact-item{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;}
+.contact-icon{width:38px;height:38px;border-radius:8px;background:rgba(232,98,26,0.1);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.contact-text p:first-child{font-size:0.72rem;font-weight:700;letter-spacing:0.08em;color:var(--saffron);text-transform:uppercase;}
+.contact-text p:last-child{font-size:0.875rem;color:var(--text-dark);}
+.contact-form{background:white;border-radius:12px;padding:28px;box-shadow:var(--shadow);border:1px solid var(--border);}
+.form-group{margin-bottom:16px;}
+.form-label{font-size:0.8rem;font-weight:600;color:var(--navy);margin-bottom:6px;display:block;}
+.form-input,.form-textarea{width:100%;padding:10px 14px;border-radius:8px;border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;font-size:0.875rem;color:var(--text-dark);background:var(--cream);transition:border-color 0.2s;outline:none;}
+.form-input:focus,.form-textarea:focus{border-color:var(--saffron);background:white;}
+.form-textarea{min-height:100px;resize:vertical;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start;}
+.about-photo-card{background:white;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);}
+.about-photo-area{min-height:220px;max-height:380px;background:linear-gradient(135deg,var(--navy),#2A3F6A);display:flex;align-items:center;justify-content:center;font-size:72px;overflow:hidden;}
+.about-photo-area img{width:100%;height:100%;object-fit:contain;display:block;background:var(--navy);}
+.about-photo-info{padding:20px;}
+.about-photo-info h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--navy);margin-bottom:4px;}
+.about-photo-info p{font-size:0.8rem;color:var(--saffron);font-weight:600;}
+.about-text h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--navy);margin-bottom:16px;}
+.about-text p{font-size:0.9rem;color:var(--text-mid);line-height:1.8;margin-bottom:14px;}
+.about-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+.about-tag{padding:5px 14px;border-radius:20px;background:rgba(232,98,26,0.1);color:var(--saffron);font-size:0.78rem;font-weight:600;border:1px solid rgba(232,98,26,0.25);}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,0.7);padding:48px 24px 24px;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:36px;}
+.footer-brand h3{font-family:'Playfair Display',serif;color:white;font-size:1.2rem;margin-bottom:10px;}
+.footer-brand p{font-size:0.83rem;line-height:1.7;}
+.footer-col h4{color:var(--saffron);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:700;margin-bottom:14px;}
+.footer-col a{display:block;font-size:0.83rem;margin-bottom:8px;color:rgba(255,255,255,0.6);cursor:pointer;text-decoration:none;transition:color 0.2s;}
+.footer-col a:hover{color:var(--saffron);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;font-size:0.78rem;text-align:center;}
+
+/* ===== LOGIN OVERLAY ===== */
+#login-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(10,18,36,0.85);backdrop-filter:blur(6px);align-items:center;justify-content:center;}
+#login-overlay.open{display:flex;}
+.login-box{background:white;border-radius:20px;width:90%;max-width:400px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,0.4);}
+.login-header{background:linear-gradient(135deg,var(--navy),#0F1E38);padding:32px 28px 24px;text-align:center;}
+.login-header .lock-icon{font-size:36px;margin-bottom:10px;}
+.login-header h2{font-family:'Playfair Display',serif;color:white;font-size:1.4rem;margin-bottom:4px;}
+.login-header p{font-size:0.8rem;color:rgba(255,255,255,0.55);}
+.login-body{padding:28px;}
+.login-error{background:#FEF2F2;border:1px solid #FCA5A5;color:#DC2626;border-radius:8px;padding:10px 14px;font-size:0.82rem;font-weight:500;margin-bottom:16px;display:none;}
+.login-error.show{display:block;}
+.login-body .form-input{margin-bottom:0;}
+.login-footer-note{font-size:0.72rem;color:var(--text-light);text-align:center;margin-top:12px;}
+.btn-login{width:100%;padding:12px;border-radius:8px;background:var(--saffron);color:white;border:none;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:4px;}
+.btn-login:hover{background:var(--deep-saffron);}
+.login-close-btn{display:block;text-align:center;margin-top:14px;font-size:0.8rem;color:var(--text-light);cursor:pointer;background:none;border:none;font-family:'DM Sans',sans-serif;}
+.login-close-btn:hover{color:var(--saffron);}
+.input-icon-wrap{position:relative;margin-bottom:14px;}
+.input-icon-wrap .form-input{padding-left:38px;}
+.input-icon-wrap .iico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none;}
+
+/* ===== ADMIN PANEL ===== */
+#admin-overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);align-items:center;justify-content:center;}
+#admin-overlay.open{display:flex;}
+.admin-modal{background:white;border-radius:16px;width:92%;max-width:960px;max-height:92vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,0.3);}
+.admin-header{background:var(--navy);padding:18px 28px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.admin-header-left{display:flex;align-items:center;gap:12px;}
+.admin-header h2{color:white;font-family:'Playfair Display',serif;font-size:1.15rem;}
+.admin-logout{padding:6px 14px;border-radius:6px;background:rgba(232,98,26,0.2);border:1px solid rgba(232,98,26,0.4);color:#FFB085;font-size:0.75rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.admin-logout:hover{background:var(--saffron);color:white;border-color:var(--saffron);}
+.admin-close{background:rgba(255,255,255,0.1);border:none;color:white;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
+.admin-close:hover{background:var(--saffron);}
+.admin-body{display:flex;flex:1;overflow:hidden;}
+.admin-sidebar{width:200px;background:var(--cream);border-right:1px solid var(--border);padding:16px 0;flex-shrink:0;}
+.admin-tab{display:block;width:100%;padding:11px 20px;text-align:left;background:none;border:none;font-family:'DM Sans',sans-serif;font-size:0.875rem;font-weight:500;color:var(--text-mid);cursor:pointer;transition:all 0.15s;border-left:3px solid transparent;}
+.admin-tab.active,.admin-tab:hover{background:white;color:var(--navy);border-left-color:var(--saffron);}
+.admin-content{flex:1;overflow-y:auto;padding:24px;}
+.admin-section{display:none;} .admin-section.active{display:block;}
+.admin-section h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--navy);margin-bottom:20px;}
+.admin-item-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.admin-item{background:var(--cream);border-radius:8px;padding:14px 16px;border:1px solid var(--border);display:flex;align-items:flex-start;gap:12px;}
+.admin-item-body{flex:1;}
+.admin-item-body strong{font-size:0.9rem;color:var(--navy);display:block;}
+.admin-item-body span{font-size:0.78rem;color:var(--text-light);}
+.admin-item-thumb{width:64px;height:48px;border-radius:6px;object-fit:contain;flex-shrink:0;border:1px solid var(--border);background:var(--cream);}
+.admin-item-emoji{font-size:28px;flex-shrink:0;}
+.admin-item-actions{display:flex;gap:6px;flex-shrink:0;}
+.btn-del{padding:5px 12px;border-radius:5px;background:rgba(220,38,38,0.07);border:1px solid rgba(220,38,38,0.2);font-size:0.75rem;font-weight:600;color:#DC2626;cursor:pointer;transition:all 0.15s;}
+.btn-del:hover{background:#DC2626;color:white;}
+.admin-add-form{background:var(--cream);border-radius:10px;padding:20px;border:1px solid var(--border);}
+.admin-add-form h4{font-size:0.875rem;font-weight:700;color:var(--navy);margin-bottom:14px;}
+.admin-form-row{display:flex;gap:12px;flex-wrap:wrap;}
+.admin-form-row .form-group{flex:1;min-width:160px;}
+.btn-add{padding:10px 22px;border-radius:8px;background:var(--saffron);color:white;border:none;font-size:0.875rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-add:hover{background:var(--deep-saffron);}
+
+/* PHOTO UPLOAD */
+.photo-upload-zone{border:2px dashed var(--border);border-radius:10px;padding:18px;text-align:center;cursor:pointer;transition:all 0.2s;background:white;position:relative;overflow:hidden;}
+.photo-upload-zone:hover{border-color:var(--saffron);background:rgba(232,98,26,0.03);}
+.photo-upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.photo-upload-zone .upload-icon{font-size:28px;margin-bottom:6px;}
+.photo-upload-zone p{font-size:0.78rem;color:var(--text-mid);}
+.photo-preview{width:100%;max-height:200px;object-fit:contain;border-radius:8px;margin-top:10px;display:none;border:1px solid var(--border);background:var(--cream);}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;right:30px;z-index:9999;background:#16A34A;color:white;padding:12px 22px;border-radius:8px;font-size:0.875rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.2);transform:translateY(80px);opacity:0;transition:all 0.3s;pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+@media(max-width:768px){
+  .hero-inner{flex-direction:column;gap:28px;}
+  .hero-photo{width:160px;height:200px;}
+  .hero-stats{gap:20px;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;gap:24px;}
+  nav{display:none;}
+  .about-grid{grid-template-columns:1fr;}
+  .admin-sidebar{width:160px;}
+  .mobile-menu-btn{display:flex!important;}
+  .mobile-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#1A3A6B;border-bottom:3px solid #FFD700;box-shadow:0 8px 24px rgba(0,0,0,0.3);padding:8px 0;z-index:200;}
+  .mobile-nav.open{display:block;}
+  .mobile-nav button{display:block;width:100%;text-align:left;padding:13px 24px;border:none;background:none;font-family:'DM Sans',sans-serif;font-size:0.92rem;font-weight:600;color:rgba(255,255,255,0.85);cursor:pointer;transition:background 0.2s;letter-spacing:0.05em;text-transform:uppercase;border-left:3px solid transparent;}
+  .mobile-nav button:hover{background:rgba(255,215,0,0.10);color:#FFD700;border-left-color:#FFD700;}
+}
+.mobile-menu-btn{display:none;background:rgba(255,255,255,0.10);border:1.5px solid rgba(255,255,255,0.25);border-radius:7px;padding:8px 10px;cursor:pointer;flex-direction:column;gap:4px;align-items:center;justify-content:center;}
+.mobile-menu-btn span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:all 0.2s;}
+/* Mobile nav hidden by default */
+.mobile-nav{display:none;}
+header{position:relative;}
+</style>
+</head>
+<body>
+
+<!-- HEADER style -->
+<header>
+  <div class="header-inner">
+
+    <!-- Logo -->
+    <div class="logo-area" onclick="showPage('home')">
+      <div class="logo-icon">MK</div>
+      <div class="logo-text">
+        <h1>Medha Kulkarni</h1>
+        <p>Pune, Maharashtra · BJP</p>
+      </div>
+    </div>
+
+    <!-- Main Nav -->
+    <nav id="mainNav">
+      <button class="nav-link active" onclick="showPage('home')">Home</button>
+
+      <!-- About dropdown -->
+      <div class="nav-dropdown">
+        <button class="nav-link" onclick="showPage('about')">About</button>
+        <div class="dropdown-menu">
+          <button class="dropdown-item" onclick="showPage('about')">Biography</button>
+          <button class="dropdown-item" onclick="showPage('achievements')">Achievements</button>
+          <button class="dropdown-item" onclick="showPage('initiatives')">Previous Work</button>
+        </div>
+      </div>
+
+      <!-- Press & Media dropdown -->
+      <div class="nav-dropdown">
+        <button class="nav-link" onclick="showPage('news')">Press &amp; Media</button>
+        <div class="dropdown-menu">
+          <button class="dropdown-item" onclick="showPage('news')">News &amp; Updates</button>
+          <button class="dropdown-item" onclick="showPage('news')">Press Releases</button>
+          <button class="dropdown-item" onclick="showPage('news')">Photo Gallery</button>
+        </div>
+      </div>
+
+      <button class="nav-link" onclick="showPage('contact')">Contact</button>
+    </nav>
+
+    <!-- Right: social icons + search + admin -->
+    <div class="nav-right">
+      <a class="social-icon" href="https://www.facebook.com/MedhaKulkarniBJP/" title="Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a class="social-icon" href="https://x.com/Medha_kulkarni" title="X / Twitter">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a class="social-icon" href="https://www.instagram.com/medhakulkarni_bjp/" title="Instagram">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="social-icon" href="https://www.youtube.com/c/MedhaKulkarni" title="YouTube">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 0 0 1.95-1.97A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+      </a>
+      <a class="social-icon" href="#" title="LinkedIn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <button class="nav-search-btn" title="Search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+
+      <!-- Mobile hamburger -->
+      <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menu" style="margin-left:6px;">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Mobile nav drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <button onclick="showPage('home');closeMobileMenu()">Home</button>
+    <button onclick="showPage('about');closeMobileMenu()">About / Biography</button>
+    <button onclick="showPage('achievements');closeMobileMenu()">Achievements</button>
+    <button onclick="showPage('initiatives');closeMobileMenu()">Previous Work</button>
+    <button onclick="showPage('news');closeMobileMenu()">Press &amp; Media</button>
+    <button onclick="showPage('contact');closeMobileMenu()">Contact</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <!-- ===== HERO SLIDESHOW ===== -->
+  <div class="hero-slider" id="heroSlider">
+
+    <!-- SLIDE 1 -->
+    <div class="hero-slide active" id="slide-0">
+      <div class="slide-bg" style="background-image:url('slide.avif');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-inner">
+          <div class="slide-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Member of Parliament · Pune</span></div>
+          <h1 class="slide-title">Smt. <span>Medha</span><br>Kulkarni</h1>
+          <p class="slide-desc">Dedicated to the development of Pune and empowerment of every citizen — with integrity, vision and service.</p>
+          <div class="slide-btns">
+            <button class="btn-primary" onclick="showPage('about')">Know More</button>
+            <button class="btn-outline" onclick="showPage('contact')">Get in Touch</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="hero-slide" id="slide-1">
+      <div class="slide-bg" style="background-image:url('slide2.avif');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-inner">
+          <div class="slide-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Women Empowerment</span></div>
+          <h1 class="slide-title">Champion of<br><span>Women's Rights</span></h1>
+          <p class="slide-desc">Leading 200+ initiatives that have empowered over 50,000 women across Pune through education, skill development and financial support.</p>
+          <div class="slide-btns">
+            <button class="btn-primary" onclick="showPage('initiatives')">View Initiatives</button>
+            <button class="btn-outline" onclick="showPage('achievements')">Achievements</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="hero-slide" id="slide-2">
+      <div class="slide-bg" style="background-image:url('slide1.jpg');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-inner">
+          <div class="slide-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Development · Infrastructure</span></div>
+          <h1 class="slide-title">Building a<br><span>Better Pune</span></h1>
+          <p class="slide-desc">From roads to schools, healthcare to digital access — transforming Pune with 15+ years of committed public service.</p>
+          <div class="slide-btns">
+            <button class="btn-primary" onclick="showPage('news')">Latest Updates</button>
+            <button class="btn-outline" onclick="showPage('contact')">Contact Office</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="hero-slide" id="slide-3">
+      <div class="slide-bg" style="background-image:url('slide1.jpg');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-inner">
+          <div class="slide-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Education · Youth</span></div>
+          <h1 class="slide-title">Investing in<br><span>Our Future</span></h1>
+          <p class="slide-desc">Scholarships, new schools, and youth programs that have transformed the educational landscape of Pune constituency.</p>
+          <div class="slide-btns">
+            <button class="btn-primary" onclick="showPage('initiatives')">Our Programs</button>
+            <button class="btn-outline" onclick="showPage('about')">About Medha</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrows -->
+    <button class="slider-arrow prev" onclick="sliderMove(-1)">&#8592;</button>
+    <button class="slider-arrow next" onclick="sliderMove(1)">&#8594;</button>
+
+    <!-- Dots -->
+    <div class="slider-dots" id="sliderDots">
+      <button class="slider-dot active" onclick="goSlide(0)"></button>
+      <button class="slider-dot" onclick="goSlide(1)"></button>
+      <button class="slider-dot" onclick="goSlide(2)"></button>
+      <button class="slider-dot" onclick="goSlide(3)"></button>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="slider-progress" id="sliderProgress"></div>
+
+    <!-- Stats bar -->
+    <div class="hero-stats-bar">
+      <div class="hero-stats-inner">
+        <div class="hstat"><span class="hstat-num">15+</span><span class="hstat-label">Years of Service</span></div>
+        <div class="hstat"><span class="hstat-num">200+</span><span class="hstat-label">Initiatives</span></div>
+        <div class="hstat"><span class="hstat-num">50K+</span><span class="hstat-label">Beneficiaries</span></div>
+        <div class="hstat"><span class="hstat-num">8</span><span class="hstat-label">Awards Won</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="section">
+    <div class="section-label"><div class="section-line"></div><span class="section-tag">Latest Updates</span></div>
+    <h2 class="section-title">News &amp; <em>Updates</em></h2>
+    <div class="news-grid" id="home-news-grid"></div>
+  </div>
+  <div style="background:var(--navy);padding:64px 24px;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="section-label" style="margin-bottom:8px;"><div class="section-line"></div><span class="section-tag" style="color:#FFB085;">Previous Work</span></div>
+      <h2 class="section-title" style="color:white;margin-bottom:32px;">Transforming <em>Pune</em></h2>
+      <div id="home-initiatives-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="page-about" class="page">
+  <div class="section">
+    <div class="section-label"><div class="section-line"></div><span class="section-tag">Biography</span></div>
+    <h2 class="section-title">About <em>Medha Kulkarni</em></h2>
+    <div class="about-grid">
+      <div class="about-photo-card">
+        <div class="about-photo-area"><img src="https://maharashtralokmanch.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-24-at-19.04.04.jpeg"></div>
+        <div class="about-photo-info"><h3>Medha Kulkarni</h3><p>MP · Pune, Maharashtra</p></div>
+      </div>
+      <div class="about-text" id="about-text">
+        <h3>A Lifelong Commitment to Public Service</h3>
+        <p>Smt. Medha Kulkarni is a distinguished political leader from Pune, Maharashtra, who has dedicated over 15 years to the development and welfare of her constituency. Known for her grassroots approach, she has championed the causes of women empowerment, education, and infrastructure in Pune.</p>
+        <p>As a Member of Parliament affiliated with the  Bharatiya Janata Party (BJP), she has consistently raised key issues in Parliament relating to Maharashtra's development, women's rights, and social justice.</p>
+        <p>Her work spans from local development initiatives to representing India's interests on national platforms. She remains closely connected to her constituents through regular Jan Samvads and public outreach programs.</p>
+        <div class="about-tags">
+          <span class="about-tag">Women Empowerment</span><span class="about-tag">Education</span>
+          <span class="about-tag">Infrastructure</span><span class="about-tag">Social Justice</span>
+          <span class="about-tag">BJP</span><span class="about-tag">Pune</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEWS -->
+<div id="page-news" class="page">
+  <div class="section">
+    <div class="section-label"><div class="section-line"></div><span class="section-tag">Media</span></div>
+    <h2 class="section-title">Latest <em>Updates</em></h2>
+    <div class="news-grid" id="full-news-grid"></div>
+  </div>
+</div>
+
+<!-- INITIATIVES -->
+<div id="page-initiatives" class="page">
+  <div class="section">
+    <div class="section-label"><div class="section-line"></div><span class="section-tag">Programs</span></div>
+    <h2 class="section-title">Previous <em>Work</em></h2>
+    <div class="init-list" id="init-list"></div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<div id="page-achievements" class="page">
+  <div class="section">
+    <div class="section-label"><div class="section-line"></div><span class="section-tag">Recognition</span></div>
+    <h2 class="section-title">Achievements &amp; <em>Awards</em></h2>
+    <div class="achievements-grid" id="ach-grid"></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+  <div class="section">
+    <div class="section-label"><div class="section-line"></div><span class="section-tag">Reach Out</span></div>
+    <h2 class="section-title">Contact <em>Us</em></h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Office Information</h3>
+        <div class="contact-item"><div class="contact-icon">📍</div><div class="contact-text"><p>Address</p><p id="contact-address">Satyaki, Sahajanand Society Part-2, Chaitanya Nagar, Kothrud, Pune – 411038</p></div></div>
+        <div class="contact-item"><div class="contact-icon">📞</div><div class="contact-text"><p>Phone</p><p id="contact-phone">77670 08500</p></div></div>
+        <div class="contact-item"><div class="contact-icon">✉️</div><div class="contact-text"><p>Email</p><p id="contact-email">medhakulkarnibjp@gmail.com</p></div></div>
+        <div class="contact-item"><div class="contact-icon">🗺️</div><div class="contact-text"><p>Map</p><p><a href="https://maps.app.goo.gl/7sosco6jp3XGkAt86" target="_blank" style="color:var(--saffron);text-decoration:none;font-size:0.875rem;">View on Google Maps ↗</a></p></div></div>
+        <div class="contact-item"><div class="contact-icon">🕐</div><div class="contact-text"><p>Office Hours</p><p>Mon–Sat, 10 AM – 5 PM</p></div></div>
+      </div>
+      <div class="contact-form">
+        <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:18px;font-size:1.1rem;">Send a Message</h3>
+        <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" placeholder="Your full name"></div>
+        <div class="form-group"><label class="form-label">Phone / Email</label><input class="form-input" placeholder="Contact details"></div>
+        <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" placeholder="Your message or query..."></textarea></div>
+        <button class="btn-primary" onclick="showToast('Message sent successfully!')">Send Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand"><h3>Medha Kulkarni</h3><p>Member of Parliament, Pune.<br>Dedicated to transparent governance and the holistic development of Maharashtra.</p></div>
+      <div class="footer-col"><h4>Quick Links</h4><a onclick="showPage('home')">Home</a><a onclick="showPage('about')">About</a><a onclick="showPage('news')">Updates</a><a onclick="showPage('initiatives')">Previous Work</a></div>
+      <div class="footer-col"><h4>More</h4><a onclick="showPage('achievements')">Achievements</a><a onclick="showPage('contact')">Contact</a></div>
+    </div>
+    <div class="footer-bottom">© 2025 Medha Kulkarni. All rights reserved. | Pune, Maharashtra &nbsp;·&nbsp; <span onclick="openLogin()" style="font-size:0.7rem;color:rgba(255,255,255,0.22);cursor:pointer;user-select:none;letter-spacing:0.08em;" title="Admin Login">admin</span></div>
+  </div>
+</footer>
+
+<!-- ===== LOGIN OVERLAY ===== -->
+<div id="login-overlay">
+  <div class="login-box">
+    <div class="login-header">
+      <div class="lock-icon">🔐</div>
+      <h2>Admin Access</h2>
+      <p>Enter your credentials to continue</p>
+    </div>
+    <div class="login-body">
+      <div class="login-error" id="login-error">Incorrect username or password. Please try again.</div>
+      <div class="input-icon-wrap">
+        <span class="iico">👤</span>
+        <input class="form-input" id="login-user" type="text" placeholder="Username" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="input-icon-wrap">
+        <span class="iico">🔑</span>
+        <input class="form-input" id="login-pass" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="btn-login" onclick="doLogin()">Login to Admin Panel</button>
+      <p class="login-footer-note">🔒 Secure access only. Unauthorized entry is prohibited.</p>
+      <button class="login-close-btn" onclick="closeLogin()">✕ Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN OVERLAY ===== -->
+<div id="admin-overlay">
+  <div class="admin-modal">
+    <div class="admin-header">
+      <div class="admin-header-left">
+        <h2>⚙ Admin Panel</h2>
+        <span style="color:rgba(255,255,255,0.4);font-size:0.8rem;">Logged in as admin</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="admin-logout" onclick="doLogout()">🚪 Logout</button>
+        <button class="admin-close" onclick="closeAdmin()">✕</button>
+      </div>
+    </div>
+    <div class="admin-body">
+      <div class="admin-sidebar">
+        <button class="admin-tab active" onclick="switchTab('news',this)">📰 News</button>
+        <button class="admin-tab" onclick="switchTab('hero-slides',this)">🖼️ Hero Slides</button>
+        <button class="admin-tab" onclick="switchTab('initiatives',this)">🌟 Initiatives</button>
+        <button class="admin-tab" onclick="switchTab('achievements',this)">🏆 Achievements</button>
+        <button class="admin-tab" onclick="switchTab('contact-info',this)">📍 Contact Info</button>
+        <button class="admin-tab" onclick="switchTab('about-content',this)">👤 About</button>
+      </div>
+      <div class="admin-content">
+
+        <!-- HERO SLIDES -->
+        <div class="admin-section" id="admin-hero-slides">
+          <h3>Manage Hero Slideshow</h3>
+          <p style="font-size:0.82rem;color:var(--text-mid);margin-bottom:6px;line-height:1.6;">Upload photos for each slide. Photos are shown <strong>full and uncropped</strong> — landscape photos (e.g. 1600×900) work best. Portrait or square photos will be shown in full with dark side bars.</p>
+          <p style="font-size:0.78rem;color:var(--saffron);font-weight:600;margin-bottom:16px;">📸 Tip: Use wide landscape photos (16:9 ratio) for the best full-screen look.</p>
+
+          <!-- Existing slides list -->
+          <div id="admin-slides-list" style="display:flex;flex-direction:column;gap:14px;margin-bottom:24px;"></div>
+
+          <!-- Add new slide -->
+          <div class="admin-add-form">
+            <h4>➕ Add New Slide</h4>
+            <div class="form-group">
+              <label class="form-label">📸 Slide Photo <span style="color:var(--text-light);font-weight:400;">(required)</span></label>
+              <div class="photo-upload-zone" id="sl-upload-zone">
+                <input type="file" accept="image/*" id="sl-photo-file" onchange="previewSlidePhoto(this)">
+                <div class="upload-icon" id="sl-upload-icon">🖼️</div>
+                <p id="sl-upload-text">Click or drag to upload photo</p>
+                <p style="font-size:0.7rem;color:var(--text-light);margin-top:4px;">JPG, PNG, WebP · max 8MB · best size 1600×900px</p>
+              </div>
+              <img class="photo-preview" id="sl-photo-preview" alt="Preview" style="max-height:140px;">
+              <input type="hidden" id="sl-photo-data">
+            </div>
+            <div class="admin-form-row">
+              <div class="form-group"><label class="form-label">Tag / Eyebrow</label><input class="form-input" id="sl-tag" placeholder="e.g. Women Empowerment"></div>
+              <div class="form-group"><label class="form-label">Main Title</label><input class="form-input" id="sl-title" placeholder="e.g. Building a Better Pune"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Title Highlight Word <span style="color:var(--text-light);font-weight:400;">(shown in orange)</span></label><input class="form-input" id="sl-highlight" placeholder="e.g. Better"></div>
+            <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="sl-desc" placeholder="Short description for this slide..." style="min-height:60px;"></textarea></div>
+            <button class="btn-add" onclick="addSlide()">➕ Add Slide</button>
+          </div>
+        </div>
+
+        <!-- NEWS -->
+        <div class="admin-section active" id="admin-news">
+          <h3>Manage News Articles</h3>
+          <div class="admin-item-list" id="admin-news-list"></div>
+          <div class="admin-add-form">
+            <h4>➕ Add New Article</h4>
+            <div class="admin-form-row">
+              <div class="form-group"><label class="form-label">Title *</label><input class="form-input" id="n-title" placeholder="Article title"></div>
+              <div class="form-group"><label class="form-label">Category</label><input class="form-input" id="n-cat" placeholder="e.g. Development"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Description *</label><textarea class="form-textarea" id="n-desc" placeholder="Short description..." style="min-height:70px;"></textarea></div>
+            <div class="admin-form-row">
+              <div class="form-group"><label class="form-label">Date</label><input class="form-input" id="n-date" type="date"></div>
+              <div class="form-group"><label class="form-label">Emoji (fallback)</label><input class="form-input" id="n-icon" placeholder="📢"></div>
+              <div class="form-group"><label class="form-label">Card BG Color</label><input class="form-input" id="n-color" placeholder="#FFF0E5"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">📸 Upload Photo <span style="color:var(--text-light);font-weight:400;">(optional — replaces emoji)</span></label>
+              <div class="photo-upload-zone" id="n-upload-zone">
+                <input type="file" accept="image/*" id="n-photo-file" onchange="previewPhoto(this,'n-photo-preview','n-upload-zone')">
+                <div class="upload-icon">🖼️</div>
+                <p>Click or drag to upload image</p>
+                <p style="font-size:0.7rem;color:var(--text-light);margin-top:4px;">JPG, PNG, WebP · max 5MB</p>
+              </div>
+              <img class="photo-preview" id="n-photo-preview" alt="Preview">
+              <input type="hidden" id="n-photo-data">
+            </div>
+            <button class="btn-add" onclick="addNews()">Add News Article</button>
+          </div>
+        </div>
+
+        <!-- INITIATIVES -->
+        <div class="admin-section" id="admin-initiatives">
+          <h3>Manage Initiatives</h3>
+          <div class="admin-item-list" id="admin-init-list"></div>
+          <div class="admin-add-form">
+            <h4>➕ Add Initiative</h4>
+            <div class="form-group"><label class="form-label">Title *</label><input class="form-input" id="i-title" placeholder="Initiative name"></div>
+            <div class="form-group"><label class="form-label">Description *</label><textarea class="form-textarea" id="i-desc" placeholder="Details..." style="min-height:70px;"></textarea></div>
+            <button class="btn-add" onclick="addInitiative()">Add Initiative</button>
+          </div>
+        </div>
+
+        <!-- ACHIEVEMENTS -->
+        <div class="admin-section" id="admin-achievements">
+          <h3>Manage Achievements</h3>
+          <div class="admin-item-list" id="admin-ach-list"></div>
+          <div class="admin-add-form">
+            <h4>➕ Add Achievement</h4>
+            <div class="admin-form-row">
+              <div class="form-group"><label class="form-label">Title *</label><input class="form-input" id="a-title" placeholder="Award or achievement"></div>
+              <div class="form-group"><label class="form-label">Emoji Icon</label><input class="form-input" id="a-icon" placeholder="🏆"></div>
+            </div>
+            <div class="form-group"><label class="form-label">Description *</label><textarea class="form-textarea" id="a-desc" placeholder="Details..." style="min-height:70px;"></textarea></div>
+            <button class="btn-add" onclick="addAchievement()">Add Achievement</button>
+          </div>
+        </div>
+
+        <!-- CONTACT INFO -->
+        <div class="admin-section" id="admin-contact-info">
+          <h3>Edit Contact Information</h3>
+          <div class="form-group"><label class="form-label">Address</label><input class="form-input" id="ci-address" placeholder="Office address"></div>
+          <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="ci-phone" placeholder="+91..."></div>
+          <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="ci-email" placeholder="email@domain.in"></div>
+          <button class="btn-add" onclick="saveContactInfo()">Save Contact Info</button>
+        </div>
+
+        <!-- ABOUT -->
+        <div class="admin-section" id="admin-about-content">
+          <h3>Edit About Text</h3>
+          <div class="form-group"><label class="form-label">Paragraph 1</label><textarea class="form-textarea" id="ab-p1" style="min-height:90px;"></textarea></div>
+          <div class="form-group"><label class="form-label">Paragraph 2</label><textarea class="form-textarea" id="ab-p2" style="min-height:90px;"></textarea></div>
+          <div class="form-group"><label class="form-label">Paragraph 3</label><textarea class="form-textarea" id="ab-p3" style="min-height:90px;"></textarea></div>
+          <button class="btn-add" onclick="saveAbout()">Save About Text</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== CREDENTIALS =====
+const ADMIN_CREDENTIALS = { username: 'medhaadmin', password: 'Pune@2025' };
+let isLoggedIn = false;
+
+// ===== PERSISTENCE =====
+function saveData() {
+  try { localStorage.setItem('medha_site_data', JSON.stringify(data)); } catch(e) {}
+}
+function loadData() {
+  try {
+    const saved = localStorage.getItem('medha_site_data');
+    if(saved) { data = JSON.parse(saved); return true; }
+  } catch(e) {}
+  return false;
+}
+
+// ===== DATA =====
+let data = {
+  slides: [
+    { id:1, photo:'slide1.jpg', tag:"Member of Parliament · Pune", title:"Smt. Medha Kulkarni", highlight:"Medha", desc:"Dedicated to the development of Pune and empowerment of every citizen — with integrity, vision and service.", btn1:"Know More", btn1Page:"about", btn2:"Get in Touch", btn2Page:"contact" },
+    { id:2, photo:'slide2.jpg', tag:"Women Empowerment", title:"Champion of Women's Rights", highlight:"Women's Rights", desc:"Leading 200+ initiatives that have empowered over 50,000 women across Pune through education, skill development and financial support.", btn1:"View Initiatives", btn1Page:"initiatives", btn2:"Achievements", btn2Page:"achievements" },
+    { id:3, photo:'slide3.jpg', tag:"Development · Infrastructure", title:"Building a Better Pune", highlight:"Better Pune", desc:"From roads to schools, healthcare to digital access — transforming Pune with 15+ years of committed public service.", btn1:"Latest Updates", btn1Page:"news", btn2:"Contact Office", btn2Page:"contact" },
+    { id:4, photo:'slide4.jpg', tag:"Education · Youth", title:"Investing in Our Future", highlight:"Our Future", desc:"Scholarships, new schools, and youth programs that have transformed the educational landscape of Pune constituency.", btn1:"Our Programs", btn1Page:"initiatives", btn2:"About Medha", btn2Page:"about" },
+  ],
+  news: [
+    { id:1, title:"Road Widening Project Inaugurated", cat:"Infrastructure", desc:"A 12 km road widening project was inaugurated in Pune West, benefiting thousands of daily commuters.", date:"2025-05-10", icon:"🛣️", color:"#FFF0E5", photo:null },
+    { id:2, title:"Women's Skill Development Camp", cat:"Women Empowerment", desc:"500 women from Pune district participated in a 3-day skill development workshop.", date:"2025-04-25", icon:"👩‍💼", color:"#F0F5FF", photo:null },
+    { id:3, title:"Free Health Check-up Drive", cat:"Health", desc:"Over 2000 senior citizens benefited from a free health check-up camp across 10 wards.", date:"2025-04-10", icon:"🏥", color:"#F0FFF5", photo:null },
+    { id:4, title:"New School Building Inaugurated", cat:"Education", desc:"A modern 3-storey school building was inaugurated in Hadapsar, serving 800 students.", date:"2025-03-20", icon:"🏫", color:"#FFF8E1", photo:null },
+  ],
+  initiatives: [
+    { id:1, title:"Jan Samvad – Monthly Public Meeting", desc:"Regular public dialogues held across all wards to listen to citizens' grievances and resolve them." },
+    { id:2, title:"Pune Scholarships for Meritorious Students", desc:"Providing financial aid to bright students from low-income families for higher education." },
+    { id:3, title:"Swachh Pune Abhiyan", desc:"A cleanliness drive covering all 15 prabhags in Pune, involving schools, RWAs and businesses." },
+    { id:4, title:"Divyang Sahay Shibir", desc:"Free distribution of aids and appliances to specially-abled citizens." },
+    { id:5, title:"Women Entrepreneur Support Fund", desc:"Micro-loans and training for women starting small businesses in Pune's peri-urban areas." },
+  ],
+  achievements: [
+    { id:1, icon:"🏆", title:"Best MP Award 2023", desc:"Awarded by National Development Forum for outstanding contribution to constituency development." },
+    { id:2, icon:"🌟", title:"Women's Rights Champion", desc:"Recognized by Maharashtra State Commission for Women for legislative advocacy." },
+    { id:3, icon:"📚", title:"Education Drive Excellence", desc:"State-level recognition for increasing school enrollment rates by 28% in 3 years." },
+    { id:4, icon:"🌿", title:"Green Pune Initiative", desc:"Led plantation drive with 1 lakh trees planted across Pune district." },
+  ],
+  nextId: 100
+};
+// Load saved data (overrides defaults if user has made changes)
+loadData();
+// If saved slides have no photos (old broken state), reset slides to defaults so filenames show
+if(data.slides && data.slides.every(s => !s.photo)) {
+  data.slides = [
+    { id:1, photo:'slide1.jpg', tag:"Member of Parliament · Pune", title:"Smt. Medha Kulkarni", highlight:"Medha", desc:"Dedicated to the development of Pune and empowerment of every citizen — with integrity, vision and service.", btn1:"Know More", btn1Page:"about", btn2:"Get in Touch", btn2Page:"contact" },
+    { id:2, photo:'slide2.jpg', tag:"Women Empowerment", title:"Champion of Women's Rights", highlight:"Women's Rights", desc:"Leading 200+ initiatives that have empowered over 50,000 women across Pune through education, skill development and financial support.", btn1:"View Initiatives", btn1Page:"initiatives", btn2:"Achievements", btn2Page:"achievements" },
+    { id:3, photo:'slide3.jpg', tag:"Development · Infrastructure", title:"Building a Better Pune", highlight:"Better Pune", desc:"From roads to schools, healthcare to digital access — transforming Pune with 15+ years of committed public service.", btn1:"Latest Updates", btn1Page:"news", btn2:"Contact Office", btn2Page:"contact" },
+    { id:4, photo:'slide4.jpg', tag:"Education · Youth", title:"Investing in Our Future", highlight:"Our Future", desc:"Scholarships, new schools, and youth programs that have transformed the educational landscape of Pune constituency.", btn1:"Our Programs", btn1Page:"initiatives", btn2:"About Medha", btn2Page:"about" },
+  ];
+  saveData();
+}
+
+// ===== LOGIN =====
+function openLogin() {
+  if(isLoggedIn) { openAdmin(); return; }
+  document.getElementById('login-overlay').classList.add('open');
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+  document.getElementById('login-error').classList.remove('show');
+  setTimeout(()=>document.getElementById('login-user').focus(), 100);
+}
+function closeLogin() {
+  document.getElementById('login-overlay').classList.remove('open');
+}
+function doLogin() {
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value;
+  if(u === ADMIN_CREDENTIALS.username && p === ADMIN_CREDENTIALS.password) {
+    isLoggedIn = true;
+    closeLogin();
+    openAdmin();
+  } else {
+    document.getElementById('login-error').classList.add('show');
+    document.getElementById('login-pass').value = '';
+    document.getElementById('login-pass').focus();
+  }
+}
+function doLogout() {
+  isLoggedIn = false;
+  closeAdmin();
+  showToast('Logged out successfully.');
+}
+
+// ===== ADMIN =====
+function openAdmin() {
+  document.getElementById('admin-overlay').classList.add('open');
+  loadAdminData();
+}
+function closeAdmin() {
+  document.getElementById('admin-overlay').classList.remove('open');
+  renderAll();
+}
+function switchTab(tab, btn) {
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('admin-'+tab).classList.add('active');
+}
+function loadAdminData() {
+  renderAdminNews(); renderAdminInit(); renderAdminAch(); loadContactForm(); loadAboutForm(); renderAdminSlides();
+}
+
+// ===== PHOTO UPLOAD =====
+function previewPhoto(input, previewId, zoneId) {
+  const file = input.files[0];
+  if(!file) return;
+  if(file.size > 8*1024*1024) { showToast('Image too large (max 8MB)', true); input.value=''; return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    const prev = document.getElementById(previewId);
+    prev.src = e.target.result;
+    prev.style.display = 'block';
+    const dataInput = document.getElementById('n-photo-data');
+    if(dataInput) dataInput.value = e.target.result;
+    const zone = document.getElementById(zoneId);
+    if(zone) { zone.querySelector('.upload-icon').textContent = '✅'; zone.querySelector('p').textContent = file.name; }
+  };
+  reader.readAsDataURL(file);
+}
+
+function previewSlidePhoto(input) {
+  const file = input.files[0];
+  if(!file) return;
+  if(file.size > 8*1024*1024) { showToast('Image too large (max 8MB)', true); input.value=''; return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    const prev = document.getElementById('sl-photo-preview');
+    prev.src = e.target.result;
+    prev.style.display = 'block';
+    document.getElementById('sl-photo-data').value = e.target.result;
+    document.getElementById('sl-upload-icon').textContent = '✅';
+    document.getElementById('sl-upload-text').textContent = file.name;
+  };
+  reader.readAsDataURL(file);
+}
+
+function updateSlidePhoto(input, slideId) {
+  const file = input.files[0];
+  if(!file) return;
+  if(file.size > 8*1024*1024) { showToast('Image too large (max 8MB)', true); input.value=''; return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    const slide = data.slides.find(s => s.id === slideId);
+    if(slide) { slide.photo = e.target.result; saveData(); renderSlider(); renderAdminSlides(); showToast('Slide photo updated!'); }
+  };
+  reader.readAsDataURL(file);
+}
+
+// ===== SLIDE MANAGEMENT =====
+function renderAdminSlides() {
+  const list = document.getElementById('admin-slides-list');
+  if(!list) return;
+  list.innerHTML = data.slides.map((s, idx) => `
+    <div style="background:white;border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;gap:14px;align-items:flex-start;">
+      <div style="flex-shrink:0;width:90px;height:60px;border-radius:7px;overflow:hidden;background:var(--navy);display:flex;align-items:center;justify-content:center;border:1px solid var(--border);">
+        ${s.photo ? `<img src="${s.photo}" style="width:100%;height:100%;object-fit:contain;background:var(--navy);">` : `<span style="color:rgba(255,255,255,0.4);font-size:11px;text-align:center;padding:4px;">No photo</span>`}
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:0.85rem;font-weight:700;color:var(--navy);margin-bottom:2px;">Slide ${idx+1}: ${s.title}</div>
+        <div style="font-size:0.74rem;color:var(--text-light);margin-bottom:8px;">${s.tag}</div>
+        <label style="display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:6px;background:rgba(232,98,26,0.08);border:1px solid rgba(232,98,26,0.25);cursor:pointer;font-size:0.75rem;font-weight:600;color:var(--saffron);position:relative;overflow:hidden;">
+          📸 Change Photo
+          <input type="file" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;" onchange="updateSlidePhoto(this,${s.id})">
+        </label>
+      </div>
+      <button class="btn-del" onclick="deleteSlide(${s.id})" ${data.slides.length<=1?'disabled':''}>Delete</button>
+    </div>`).join('');
+}
+
+function addSlide() {
+  const photo = document.getElementById('sl-photo-data').value;
+  const tag   = document.getElementById('sl-tag').value.trim() || 'Update';
+  const title = document.getElementById('sl-title').value.trim();
+  const highlight = document.getElementById('sl-highlight').value.trim();
+  const desc  = document.getElementById('sl-desc').value.trim();
+  if(!photo) { showToast('Please upload a photo for the slide', true); return; }
+  if(!title) { showToast('Please enter a title', true); return; }
+  data.slides.push({ id: data.nextId++, photo, tag, title, highlight, desc, btn1:'Learn More', btn1Page:'about', btn2:'Contact', btn2Page:'contact' });
+  ['sl-photo-data','sl-tag','sl-title','sl-highlight','sl-desc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('sl-photo-preview').style.display = 'none';
+  document.getElementById('sl-upload-icon').textContent = '🖼️';
+  document.getElementById('sl-upload-text').textContent = 'Click or drag to upload photo';
+  document.getElementById('sl-photo-file').value = '';
+  saveData();
+  renderSlider();
+  renderAdminSlides();
+  showToast('New slide added!');
+}
+
+function deleteSlide(id) {
+  if(data.slides.length <= 1) { showToast('Cannot delete the last slide', true); return; }
+  data.slides = data.slides.filter(s => s.id !== id);
+  saveData();
+  renderSlider();
+  renderAdminSlides();
+  showToast('Slide deleted.');
+}
+
+// Build title HTML with highlight
+function buildSlideTitle(title, highlight) {
+  if(!highlight || !title.includes(highlight)) return title;
+  return title.replace(highlight, `<span>${highlight}</span>`);
+}
+
+// ===== RENDER HERO SLIDER FROM DATA =====
+function renderSlider() {
+  const container = document.getElementById('heroSlider');
+  const dotsEl = document.getElementById('sliderDots');
+  // Remove old slides (keep arrows, dots, progress, stats)
+  container.querySelectorAll('.hero-slide').forEach(el => el.remove());
+  // Rebuild slides
+  data.slides.forEach((s, i) => {
+    const isBase64 = s.photo && s.photo.startsWith('data:');
+    const bgStyle = s.photo
+      ? isBase64
+        ? `background-image:url('${s.photo}');background-size:contain;background-repeat:no-repeat;background-position:center center;background-color:#0A1224;`
+        : `background-image:url('${s.photo}');background-size:cover;background-position:center center;`
+      : `background-color:#0A1224;`;
+    const div = document.createElement('div');
+    div.className = 'hero-slide' + (i === 0 ? ' active' : '');
+    div.id = 'slide-' + i;
+    div.innerHTML = `
+      <div class="slide-bg" style="${bgStyle}"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-inner">
+          <div class="slide-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">${s.tag}</span></div>
+          <h1 class="slide-title">${buildSlideTitle(s.title, s.highlight)}</h1>
+          <p class="slide-desc">${s.desc}</p>
+          <div class="slide-btns">
+            <button class="btn-primary" onclick="showPage('${s.btn1Page}')">${s.btn1}</button>
+            <button class="btn-outline" onclick="showPage('${s.btn2Page}')">${s.btn2}</button>
+          </div>
+        </div>
+      </div>`;
+    // Insert before arrows
+    const firstArrow = container.querySelector('.slider-arrow');
+    container.insertBefore(div, firstArrow);
+  });
+  // Rebuild dots
+  if(dotsEl) {
+    dotsEl.innerHTML = data.slides.map((s, i) =>
+      `<button class="slider-dot${i===0?' active':''}" onclick="goSlide(${i})"></button>`).join('');
+  }
+  // Reinit slider
+  initSlider(data.slides.length);
+}
+
+function initSlider(total) {
+  if(window._sliderTimer) clearInterval(window._sliderTimer);
+  const DURATION = 5500;
+  let current = 0;
+
+  function activate(idx) {
+    document.querySelectorAll('.hero-slide').forEach((s, i) => {
+      const bg = s.querySelector('.slide-bg');
+      s.classList.remove('active');
+      bg.style.transition = 'none';
+      // Only Ken Burns if bg-size is cover (no uploaded photo)
+      if(!bg.style.backgroundImage.includes('url("data:')) bg.style.transform = 'scale(1.08)';
+    });
+    const target = document.getElementById('slide-' + idx);
+    if(!target) return;
+    const tbg = target.querySelector('.slide-bg');
+    target.classList.add('active');
+    void tbg.offsetWidth;
+    tbg.style.transition = 'transform 7s ease';
+    if(!tbg.style.backgroundImage.includes('url("data:')) tbg.style.transform = 'scale(1)';
+    document.querySelectorAll('.slider-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+    current = idx;
+    startProgress();
+  }
+
+  function startProgress() {
+    const bar = document.getElementById('sliderProgress');
+    if(!bar) return;
+    bar.style.transition = 'none'; bar.style.width = '0%';
+    void bar.offsetWidth;
+    bar.style.transition = 'width ' + DURATION + 'ms linear';
+    bar.style.width = '100%';
+  }
+
+  function next() { activate((current + 1) % total); }
+
+  window.sliderMove = function(dir) { clearInterval(window._sliderTimer); activate((current + dir + total) % total); startAutoPlay(); };
+  window.goSlide = function(idx) { clearInterval(window._sliderTimer); activate(idx); startAutoPlay(); };
+
+  function startAutoPlay() { clearInterval(window._sliderTimer); window._sliderTimer = setInterval(next, DURATION); }
+
+  activate(0);
+  startAutoPlay();
+}
+
+// ===== RENDER =====
+function renderAll(){ renderHomeNews(); renderHomeInit(); renderFullNews(); renderInit(); renderAch(); }
+
+function newsCardHTML(n) {
+  const imgContent = n.photo
+    ? `<img src="${n.photo}" alt="${n.title}" style="width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#FAF6EF;">`
+    : `<span class="emoji-fallback">${n.icon}</span>`;
+  return `<div class="news-card">
+    <div class="card-img" style="background:${n.color};position:relative;">${imgContent}</div>
+    <div class="card-body">
+      <span class="card-category">${n.cat}</span>
+      <div class="card-title">${n.title}</div>
+      <div class="card-desc">${n.desc}</div>
+      <div class="card-date">${formatDate(n.date)}</div>
+    </div>
+  </div>`;
+}
+
+function renderHomeNews() {
+  const el = document.getElementById('home-news-grid');
+  if(el) el.innerHTML = data.news.slice(0,3).map(newsCardHTML).join('');
+}
+function renderHomeInit() {
+  const el = document.getElementById('home-initiatives-grid');
+  if(!el) return;
+  el.innerHTML = data.initiatives.slice(0,4).map(i=>`
+    <div style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:20px;">
+      <div style="font-size:24px;margin-bottom:8px;">🌟</div>
+      <div style="color:white;font-weight:600;font-size:0.9rem;margin-bottom:6px;">${i.title}</div>
+      <div style="color:rgba(255,255,255,0.55);font-size:0.78rem;line-height:1.5;">${i.desc.substring(0,80)}...</div>
+    </div>`).join('');
+}
+function renderFullNews() {
+  const el = document.getElementById('full-news-grid');
+  if(el) el.innerHTML = data.news.map(newsCardHTML).join('');
+}
+function renderInit() {
+  const el = document.getElementById('init-list');
+  if(!el) return;
+  el.innerHTML = data.initiatives.map((i,idx)=>`
+    <div class="init-item">
+      <div class="init-num">${idx+1}</div>
+      <div class="init-content"><h4>${i.title}</h4><p>${i.desc}</p></div>
+    </div>`).join('');
+}
+function renderAch() {
+  const el = document.getElementById('ach-grid');
+  if(!el) return;
+  el.innerHTML = data.achievements.map(a=>`
+    <div class="ach-card">
+      <div class="ach-icon">${a.icon}</div>
+      <div class="ach-title">${a.title}</div>
+      <div class="ach-desc">${a.desc}</div>
+    </div>`).join('');
+}
+
+// ===== ADMIN RENDERS =====
+function renderAdminNews() {
+  document.getElementById('admin-news-list').innerHTML = data.news.map(n=>`
+    <div class="admin-item">
+      ${n.photo
+        ? `<img class="admin-item-thumb" src="${n.photo}" alt="">`
+        : `<div class="admin-item-emoji">${n.icon}</div>`}
+      <div class="admin-item-body">
+        <strong>${n.title}</strong>
+        <span>${n.cat} · ${formatDate(n.date)} ${n.photo ? '· 📸 Has photo' : ''}</span>
+      </div>
+      <div class="admin-item-actions">
+        <button class="btn-del" onclick="deleteNews(${n.id})">Delete</button>
+      </div>
+    </div>`).join('');
+}
+function renderAdminInit() {
+  document.getElementById('admin-init-list').innerHTML = data.initiatives.map(i=>`
+    <div class="admin-item">
+      <div class="admin-item-body"><strong>${i.title}</strong><span>${i.desc.substring(0,60)}...</span></div>
+      <div class="admin-item-actions"><button class="btn-del" onclick="deleteInit(${i.id})">Delete</button></div>
+    </div>`).join('');
+}
+function renderAdminAch() {
+  document.getElementById('admin-ach-list').innerHTML = data.achievements.map(a=>`
+    <div class="admin-item">
+      <div class="admin-item-emoji">${a.icon}</div>
+      <div class="admin-item-body"><strong>${a.title}</strong><span>${a.desc.substring(0,60)}...</span></div>
+      <div class="admin-item-actions"><button class="btn-del" onclick="deleteAch(${a.id})">Delete</button></div>
+    </div>`).join('');
+}
+
+// ===== ADD / DELETE =====
+function addNews() {
+  const title = document.getElementById('n-title').value.trim();
+  const desc  = document.getElementById('n-desc').value.trim();
+  if(!title||!desc){showToast('Please fill title and description',true);return;}
+  const cat   = document.getElementById('n-cat').value.trim()||'General';
+  const date  = document.getElementById('n-date').value||new Date().toISOString().split('T')[0];
+  const icon  = document.getElementById('n-icon').value.trim()||'📰';
+  const color = document.getElementById('n-color').value.trim()||'#FFF0E5';
+  const photo = document.getElementById('n-photo-data').value||null;
+  data.news.unshift({id:data.nextId++,title,cat,desc,date,icon,color,photo});
+  ['n-title','n-cat','n-desc','n-date','n-icon','n-color','n-photo-data'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('n-photo-preview').style.display='none';
+  document.getElementById('n-upload-zone').querySelector('.upload-icon').textContent='🖼️';
+  document.getElementById('n-upload-zone').querySelector('p').textContent='Click or drag to upload image';
+  document.getElementById('n-photo-file').value='';
+  saveData();
+  renderAdminNews(); showToast('News article added!');
+}
+function deleteNews(id){data.news=data.news.filter(n=>n.id!==id);saveData();renderAdminNews();showToast('Article deleted.');}
+function addInitiative(){
+  const title=document.getElementById('i-title').value.trim();
+  const desc=document.getElementById('i-desc').value.trim();
+  if(!title||!desc){showToast('Please fill all fields',true);return;}
+  data.initiatives.push({id:data.nextId++,title,desc});
+  document.getElementById('i-title').value='';document.getElementById('i-desc').value='';
+  saveData();
+  renderAdminInit();showToast('Initiative added!');
+}
+function deleteInit(id){data.initiatives=data.initiatives.filter(i=>i.id!==id);saveData();renderAdminInit();showToast('Deleted.');}
+function addAchievement(){
+  const title=document.getElementById('a-title').value.trim();
+  const desc=document.getElementById('a-desc').value.trim();
+  if(!title||!desc){showToast('Please fill all fields',true);return;}
+  const icon=document.getElementById('a-icon').value.trim()||'🏆';
+  data.achievements.push({id:data.nextId++,icon,title,desc});
+  document.getElementById('a-title').value='';document.getElementById('a-icon').value='';document.getElementById('a-desc').value='';
+  saveData();
+  renderAdminAch();showToast('Achievement added!');
+}
+function deleteAch(id){data.achievements=data.achievements.filter(a=>a.id!==id);saveData();renderAdminAch();showToast('Deleted.');}
+
+function loadContactForm(){
+  const a=data.contact?.address||document.getElementById('contact-address').textContent;
+  const p=data.contact?.phone||document.getElementById('contact-phone').textContent;
+  const e=data.contact?.email||document.getElementById('contact-email').textContent;
+  document.getElementById('ci-address').value=a;
+  document.getElementById('ci-phone').value=p;
+  document.getElementById('ci-email').value=e;
+}
+function saveContactInfo(){
+  const a=document.getElementById('ci-address').value;
+  const p=document.getElementById('ci-phone').value;
+  const e=document.getElementById('ci-email').value;
+  data.contact={address:a,phone:p,email:e};
+  document.getElementById('contact-address').textContent=a;
+  document.getElementById('contact-phone').textContent=p;
+  document.getElementById('contact-email').textContent=e;
+  saveData();
+  showToast('Contact info updated!');
+}
+function loadAboutForm(){
+  const ps=document.querySelectorAll('#about-text p');
+  document.getElementById('ab-p1').value=data.about?.p1||ps[0]?.textContent||'';
+  document.getElementById('ab-p2').value=data.about?.p2||ps[1]?.textContent||'';
+  document.getElementById('ab-p3').value=data.about?.p3||ps[2]?.textContent||'';
+}
+function saveAbout(){
+  const p1=document.getElementById('ab-p1').value;
+  const p2=document.getElementById('ab-p2').value;
+  const p3=document.getElementById('ab-p3').value;
+  data.about={p1,p2,p3};
+  const ps=document.querySelectorAll('#about-text p');
+  if(ps[0])ps[0].textContent=p1;
+  if(ps[1])ps[1].textContent=p2;
+  if(ps[2])ps[2].textContent=p3;
+  saveData();
+  showToast('About section updated!');
+}
+
+// ===== MOBILE MENU =====
+function toggleMobileMenu() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileNav').classList.remove('open');
+}
+
+// ===== PAGE NAV =====
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.toggle('active',l.getAttribute('onclick').includes(id)));
+  window.scrollTo(0,0); renderAll();
+}
+
+// ===== UTILS =====
+function formatDate(d){
+  if(!d)return'';
+  return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+}
+function showToast(msg,isErr){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.background=isErr?'#DC2626':'#16A34A';
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// Close on overlay backdrop click
+document.getElementById('admin-overlay').addEventListener('click',function(e){if(e.target===this)closeAdmin();});
+document.getElementById('login-overlay').addEventListener('click',function(e){if(e.target===this)closeLogin();});
+
+renderAll();
+renderSlider();
+
+// Apply saved contact/about text to DOM
+if(data.contact){
+  const a=document.getElementById('contact-address');
+  const p=document.getElementById('contact-phone');
+  const e=document.getElementById('contact-email');
+  if(a)a.textContent=data.contact.address;
+  if(p)p.textContent=data.contact.phone;
+  if(e)e.textContent=data.contact.email;
+}
+if(data.about){
+  const ps=document.querySelectorAll('#about-text p');
+  if(ps[0]&&data.about.p1)ps[0].textContent=data.about.p1;
+  if(ps[1]&&data.about.p2)ps[1].textContent=data.about.p2;
+  if(ps[2]&&data.about.p3)ps[2].textContent=data.about.p3;
+}
+
+</script>
+</body>
+</html>
