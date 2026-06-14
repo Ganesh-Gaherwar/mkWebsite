@@ -393,7 +393,7 @@ header{position:relative;}
 
     <!-- SLIDE 2 -->
     <div class="hero-slide" id="slide-1">
-      <div class="slide-bg" style="background-image:url('slide2.avif');"></div>
+      <div class="slide-bg" style="background-image:url('slide2.jpg');"></div>
       <div class="slide-overlay"></div>
       <div class="slide-content">
         <div class="slide-inner">
@@ -410,7 +410,7 @@ header{position:relative;}
 
     <!-- SLIDE 3 -->
     <div class="hero-slide" id="slide-2">
-      <div class="slide-bg" style="background-image:url('silde4.jpg');"></div>
+      <div class="slide-bg" style="background-image:url('slide3.jpg');"></div>
       <div class="slide-overlay"></div>
       <div class="slide-content">
         <div class="slide-inner">
@@ -427,7 +427,7 @@ header{position:relative;}
 
     <!-- SLIDE 4 -->
     <div class="hero-slide" id="slide-3">
-      <div class="slide-bg" style="background-image:url('slide2.avif');"></div>
+      <div class="slide-bg" style="background-image:url('slide4.jpg');"></div>
       <div class="slide-overlay"></div>
       <div class="slide-content">
         <div class="slide-inner">
@@ -754,14 +754,22 @@ function loadData() {
   return false;
 }
 
+// ===== HERO SLIDES DEFAULTS =====
+// To change the homepage slideshow photos: edit the `photo` filenames below,
+// then increase SLIDES_VERSION by 1 (e.g. 2 -> 3). Bumping the version makes
+// every browser (including yours) pick up the new images instead of using
+// old cached slide data from localStorage.
+const SLIDES_VERSION = 2;
+const DEFAULT_SLIDES = [
+  { id:1, photo:'slide1.jpg', tag:"Member of Parliament · Pune", title:"Smt. Medha Kulkarni", highlight:"Medha", desc:"Dedicated to the development of Pune and empowerment of every citizen — with integrity, vision and service.", btn1:"Know More", btn1Page:"about", btn2:"Get in Touch", btn2Page:"contact" },
+  { id:2, photo:'slide2.jpg', tag:"Women Empowerment", title:"Champion of Women's Rights", highlight:"Women's Rights", desc:"Leading 200+ initiatives that have empowered over 50,000 women across Pune through education, skill development and financial support.", btn1:"View Initiatives", btn1Page:"initiatives", btn2:"Achievements", btn2Page:"achievements" },
+  { id:3, photo:'slide3.jpg', tag:"Development · Infrastructure", title:"Building a Better Pune", highlight:"Better Pune", desc:"From roads to schools, healthcare to digital access — transforming Pune with 15+ years of committed public service.", btn1:"Latest Updates", btn1Page:"news", btn2:"Contact Office", btn2Page:"contact" },
+  { id:4, photo:'slide4.jpg', tag:"Education · Youth", title:"Investing in Our Future", highlight:"Our Future", desc:"Scholarships, new schools, and youth programs that have transformed the educational landscape of Pune constituency.", btn1:"Our Programs", btn1Page:"initiatives", btn2:"About Medha", btn2Page:"about" },
+];
+
 // ===== DATA =====
 let data = {
-  slides: [
-    { id:1, photo:'slide1.jpg', tag:"Member of Parliament · Pune", title:"Smt. Medha Kulkarni", highlight:"Medha", desc:"Dedicated to the development of Pune and empowerment of every citizen — with integrity, vision and service.", btn1:"Know More", btn1Page:"about", btn2:"Get in Touch", btn2Page:"contact" },
-    { id:2, photo:'slide2.jpg', tag:"Women Empowerment", title:"Champion of Women's Rights", highlight:"Women's Rights", desc:"Leading 200+ initiatives that have empowered over 50,000 women across Pune through education, skill development and financial support.", btn1:"View Initiatives", btn1Page:"initiatives", btn2:"Achievements", btn2Page:"achievements" },
-    { id:3, photo:'slide3.jpg', tag:"Development · Infrastructure", title:"Building a Better Pune", highlight:"Better Pune", desc:"From roads to schools, healthcare to digital access — transforming Pune with 15+ years of committed public service.", btn1:"Latest Updates", btn1Page:"news", btn2:"Contact Office", btn2Page:"contact" },
-    { id:4, photo:'slide4.jpg', tag:"Education · Youth", title:"Investing in Our Future", highlight:"Our Future", desc:"Scholarships, new schools, and youth programs that have transformed the educational landscape of Pune constituency.", btn1:"Our Programs", btn1Page:"initiatives", btn2:"About Medha", btn2Page:"about" },
-  ],
+  slides: DEFAULT_SLIDES.map(s => ({...s})),
   news: [
     { id:1, title:"Road Widening Project Inaugurated", cat:"Infrastructure", desc:"A 12 km road widening project was inaugurated in Pune West, benefiting thousands of daily commuters.", date:"2025-05-10", icon:"🛣️", color:"#FFF0E5", photo:null },
     { id:2, title:"Women's Skill Development Camp", cat:"Women Empowerment", desc:"500 women from Pune district participated in a 3-day skill development workshop.", date:"2025-04-25", icon:"👩‍💼", color:"#F0F5FF", photo:null },
@@ -785,14 +793,11 @@ let data = {
 };
 // Load saved data (overrides defaults if user has made changes)
 loadData();
-// If saved slides have no photos (old broken state), reset slides to defaults so filenames show
-if(data.slides && data.slides.every(s => !s.photo)) {
-  data.slides = [
-    { id:1, photo:'slide1.jpg', tag:"Member of Parliament · Pune", title:"Smt. Medha Kulkarni", highlight:"Medha", desc:"Dedicated to the development of Pune and empowerment of every citizen — with integrity, vision and service.", btn1:"Know More", btn1Page:"about", btn2:"Get in Touch", btn2Page:"contact" },
-    { id:2, photo:'slide2.avif', tag:"Women Empowerment", title:"Champion of Women's Rights", highlight:"Women's Rights", desc:"Leading 200+ initiatives that have empowered over 50,000 women across Pune through education, skill development and financial support.", btn1:"View Initiatives", btn1Page:"initiatives", btn2:"Achievements", btn2Page:"achievements" },
-    { id:3, photo:'silde4.jpg', tag:"Development · Infrastructure", title:"Building a Better Pune", highlight:"Better Pune", desc:"From roads to schools, healthcare to digital access — transforming Pune with 15+ years of committed public service.", btn1:"Latest Updates", btn1Page:"news", btn2:"Contact Office", btn2Page:"contact" },
-    { id:4, photo:'slide2.avif', tag:"Education · Youth", title:"Investing in Our Future", highlight:"Our Future", desc:"Scholarships, new schools, and youth programs that have transformed the educational landscape of Pune constituency.", btn1:"Our Programs", btn1Page:"initiatives", btn2:"About Medha", btn2Page:"about" },
-  ];
+// If the saved slides are from an older code version (or missing/empty),
+// refresh them to the current DEFAULT_SLIDES so new photo filenames take effect.
+if(!data.slides || data.slides.length === 0 || data.slidesVersion !== SLIDES_VERSION) {
+  data.slides = DEFAULT_SLIDES.map(s => ({...s}));
+  data.slidesVersion = SLIDES_VERSION;
   saveData();
 }
 
